@@ -1,7 +1,9 @@
 'use client';
-import react, { useState } from "react";
+import { useState } from "react";
+import Window from "./windows";
+
 export default function Home() {
-  const [windowOpen, setWindowOpen] = useState(true);
+  const [windowOpen, setWindowOpen] = useState(false);
 
   return (
     <div>
@@ -15,15 +17,15 @@ export default function Home() {
           </button>
           <p className="text-sm font-bold">Example.exe</p>
         </div>
-        {windowOpen && (<div className="window">
-          <div className="title-bar">
-            <span className="title">Example.exe</span>
-            <button onClick={() => setWindowOpen(false)} className="close-button">X</button>
-          </div>
-          <div className="content">
-            <p>This is a sample window content.</p>
-          </div>
-        </div>)}
+
+        {windowOpen && (
+          <Window title="Example Window" onClose={() => setWindowOpen(false)}>
+            <div className="p-4">
+              <h1 className="text-lg font-bold">Hello, World!</h1>
+              <p>This is an example window.</p>
+            </div>
+          </Window>
+        )}
       </div>
 
       <div className="taskbar">
