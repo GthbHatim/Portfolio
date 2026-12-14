@@ -21,6 +21,21 @@
   --c-min: #febc2e;
   --c-max: #28c840;
   --c-close: #ff5f57;
+
+/* Additional palette tokens from Figma */
+--c-ink: #262626;          /* Primary / Black (900) - borders & text */
+--c-surface: #dddddd;      /* Grays / 300 - status bar, menu, nav buttons */
+--c-surface-alt: #cccccc;  /* Grays / 400 - window body, inactive tabs */
+--c-gray-mid: #aaaaaa;     /* Scrollbar track */
+--c-gray-border: #808080;  /* Grays / 700 - 3D bevel dark edge */
+--c-gray-tab: #666666;     /* Grays / 800 - active tab & active taskbar item */
+--c-start-header: #515151; /* Start menu top banner */
+
+--c-inactive-btn: #d1d1d1;   /* Inactive title bar buttons */
+--c-inactive-glyph: #9e9e9e; /* Inactive button icons */
+
+--c-scroll-thumb: #9999ff;
+--c-scroll-thumb-shadow: #4c4c99;
 }
 
 /* Fuentes: en Tailwind quedan como clases font-pixel (Pixelify) y font-title (Tiny5) */
@@ -103,24 +118,133 @@ img,
 }
 
 .window {
-  background-color: white;
-  border: 1px solid black;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  background-color: #cccccc;
+  border: var(--p) solid #262626;
+  box-shadow:
+    inset calc(var(--p) * 2) calc(var(--p) * 2) 0 rgba(38, 38, 38, 0.1),
+    inset calc(var(--p) * -2) calc(var(--p) * -2) 0 rgba(38, 38, 38, 0.4);
   height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
-.title-bar {
-  background-color: rgb(12, 43, 136);
-  color: white;
-  padding: 5px;
+.window .title-bar {
+  height: calc(var(--p) * 22);
+  padding: 0 calc(var(--p) * 4);
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: calc(var(--p) * 6);
+  background-color: #dedede;
+  border: var(--p) solid #262626;
+  box-shadow:
+    inset calc(var(--p) * 2) calc(var(--p) * 2) 0 #ffffff,
+    inset calc(var(--p) * -2) calc(var(--p) * -2) 0 #bababa;
+
+  &.inactive {
+    background-color: #ededed;
+    border-color: #999999;
+
+    .title-bar-icon {
+      opacity: 0.5;
+    }
+  }
+
+  .title-bar-icon {
+    width: calc(var(--p) * 15); /* ~21px from Figma */
+    height: calc(var(--p) * 15);
+    object-fit: contain;
+    flex-shrink: 0;
+    cursor: move;
+  }
+
+  .stripes {
+  flex: 1 1 0;
+  min-width: calc(var(--p) * 8);
+  height: calc(var(--p) * 12); /* 6 dark + 6 light 1p stripes = 16.59px */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #737373 0,
+    #737373 var(--p),
+    #ffffff var(--p),
+    #ffffff calc(var(--p) * 2)
+  );
   cursor: move;
 }
 
+&.inactive .stripes {
+  background-image: none;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--p) * 2); /* 2.765px between [Min+Max] and [Close] */
+  flex-shrink: 0;
+}
+
+.min-max {
+  display: flex;
+  align-items: center;
+}
+
+.win-btn {
+  width: calc(var(--p) * 16);  /* 22.12px */
+  height: calc(var(--p) * 14); /* 19.355px */
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  color: #1a1a1a; /* glyph color when active */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset calc(var(--p) * -1) calc(var(--p) * -1) 0 #000000,
+    inset var(--p) var(--p) 0 #ffffff,
+    inset calc(var(--p) * -2) calc(var(--p) * -2) 0 #808080;
+
+  &:active {
+    box-shadow:
+      inset var(--p) var(--p) 0 #000000,
+      inset calc(var(--p) * -1) calc(var(--p) * -1) 0 #ffffff;
+  }
+
+  .glyph-min {
+    width: calc(var(--p) * 7);  /* 9.677px */
+    height: calc(var(--p) * 2); /* 2.765px */
+    margin-top: calc(var(--p) * 4);
+    background-color: currentColor;
+  }
+
+  .glyph-max {
+    width: calc(var(--p) * 7);  /* 9.677px */
+    height: calc(var(--p) * 6); /* 8.295px */
+    border-top: calc(var(--p) * 2) solid currentColor;
+    border-right: var(--p) solid currentColor;
+    border-bottom: var(--p) solid currentColor;
+    border-left: var(--p) solid currentColor;
+  }
+
+  &.min   { background-color: var(--c-min); }
+  &.max   { background-color: var(--c-max); }
+  &.close { background-color: var(--c-close); }
+}
+
+&.inactive .win-btn {
+  background-color: var(--c-inactive-btn); /* #d1d1d1 */
+  color: var(--c-inactive-glyph);          /* #9e9e9e */
+}
+}
+
+.window .content {
+  padding: calc(var(--p) * 4);
+  padding-top: 0;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
 .title {
-  font-weight: bold;
+  font-family: var(--font-title); font-size: calc(var(--p) * 12); color: var(--c-ink); white-space: nowrap;
 }
 
 .close-button {
@@ -128,10 +252,4 @@ img,
   padding: 2px 8px;
   background-color: red;
   border-radius: 3px;
-}
-
-.content {
-  padding: 10px;
-  overflow-y: auto;
-  height: calc(100% - 30px);
 }

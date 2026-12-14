@@ -16,7 +16,7 @@ export default function Home() {
         </div>
         <Icon setWindowOpen={setWindowOpen} img="/assets/icon-computer.png" name="About_this_page.exe" />
         {windowOpen && (
-          <Window title="Example Window" onClose={() => setWindowOpen(false)}>
+          <Window title="Example Window" onClose={() => setWindowOpen(false)} img="/assets/icon-computer.png">
             <div className="p-4">
               <h1 className="text-lg font-bold">Hello, World!</h1>
               <p>This is an example window.</p>
