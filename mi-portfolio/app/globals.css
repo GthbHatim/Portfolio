@@ -1,12 +1,73 @@
 @import "tailwindcss";
 
+/* ---------- Tokens del diseño (Figma) ---------- */
+:root {
+  /* Unidad de píxel: 1 "píxel del diseño" = 1.3825 px reales.
+     Mide todo en múltiplos de var(--p) y cambiar la escala es tocar esta línea. */
+  --p: 1.3825px;
+  --taskbar-h: calc(var(--p) * 20);
+
+  --c-gray: #dedede;
+  --c-gray-dark: #737373;
+  --c-white: #ffffff;
+  --c-black: #000000;
+
+  /* Ventana inactiva */
+  --c-inactive-bg: #ededed;
+  --c-inactive-border: #999999;
+  --c-inactive-text: #8c8c8c;
+
+  /* Botones de la title bar (colores macOS moderno) */
+  --c-min: #febc2e;
+  --c-max: #28c840;
+  --c-close: #ff5f57;
+}
+
+/* Fuentes: en Tailwind quedan como clases font-pixel (Pixelify) y font-title (Tiny5) */
+@theme inline {
+  --font-pixel: var(--font-pixelify), monospace;
+  --font-title: var(--font-tiny5), monospace;
+}
+
+body {
+  font-family: var(--font-pixel);
+}
+
+img,
+.pixelated {
+  image-rendering: pixelated;
+}
+
 .taskbar {
-  background-color: rgb(12, 43, 136);
+  background-color: #dddddd;
+  border-bottom: var(--p) solid #262626;
+  box-shadow: inset 0 calc(var(--p) * -1) 0 #bbbbbb;
   position: fixed;
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 40px;
+  height: var(--taskbar-h);
+}
+
+.wallpaper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% - var(--taskbar-h));
+  z-index: -1;
+}
+
+.taskbar-start {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-left: calc(var(--p) * 8);
+}
+
+.taskbar-start img {
+  height: calc(var(--p) * 17);
+  width: auto;
 }
 
 .desktop {
@@ -15,16 +76,23 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: calc(100% - 40px);
+  height: calc(100% - var(--taskbar-h));
 }
 
 .icon {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 90px;
+  width: 70px;
   margin: 10px;
   text-align: center;
+  color: white;
+}
+
+.icon p {
+  width: 100%;
+  white-space: normal;
+  word-break: break-all;
 }
 
 .icon img {

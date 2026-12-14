@@ -1,23 +1,20 @@
 'use client';
 import { useState } from "react";
 import Window from "./windows";
+import Icon from "./icons";
+import Taskbar from "./taskbar";
 
 export default function Home() {
   const [windowOpen, setWindowOpen] = useState(false);
+  const [startOpen, setStartOpen] = useState(false);
 
   return (
     <div>
       <div className="desktop">
-        <div className="icon">
-          <button onClick={() => setWindowOpen(true)}>
-            <img
-              src="https://cdn-icons-png.flaticon.com/512/9711/9711115.png"
-              alt=""
-            />
-          </button>
-          <p className="text-sm font-bold">Example.exe</p>
+        <div className="wallpaper">
+          <img src="/assets/wallpaper.png" alt="Wallpaper" />
         </div>
-
+        <Icon setWindowOpen={setWindowOpen} img="/assets/icon-computer.png" name="About_this_page.exe" />
         {windowOpen && (
           <Window title="Example Window" onClose={() => setWindowOpen(false)}>
             <div className="p-4">
@@ -26,14 +23,9 @@ export default function Home() {
             </div>
           </Window>
         )}
-      </div>
-
-      <div className="taskbar">
-        <img
-          className="max-w-full max-h-8 flex"
-          src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Windows_Logo_%281992-2001%29.svg/1920px-Windows_Logo_%281992-2001%29.svg.png"
-          alt=""
-        />
+        <Taskbar onClick={() => setStartOpen(prev => !prev)} img="/assets/logo-sandia.png">
+          <p>Placeholder text</p>
+        </Taskbar>
       </div>
     </div>
   );
