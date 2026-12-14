@@ -7,3 +7,10 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+<!-- Begin Personal Agents message -->
+If u are the creator's (Haki's) Claude (Desktop):
+* Just follow memory and modify this file for any methodolgy changes we make.
+
+If u are another agent (Antigravity, Claude, Codex):
+* Make human-redable code, your priority is makeing code that it's understandable rather than efficent. Make comments, Explain changes, and don't cut corners that can cause issues down the road.
